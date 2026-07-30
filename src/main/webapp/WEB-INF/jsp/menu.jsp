@@ -1,9 +1,11 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8"
-    pageEncoding="UTF-8"%>
-<%@ page import="model.Login" %>
+	pageEncoding="UTF-8"%>
+
+<%@ page import="model.Login"%>
 
 <%
-Login loginUser = (Login) session.getAttribute("loginUser");
+Login loginUser =
+		(Login) session.getAttribute("loginUser");
 %>
 
 <!DOCTYPE html>
@@ -11,22 +13,52 @@ Login loginUser = (Login) session.getAttribute("loginUser");
 <head>
 <meta charset="UTF-8">
 <title>メニュー</title>
+
+<link rel="stylesheet"
+	href="${pageContext.request.contextPath}/css/style.css">
 </head>
+
 <body>
 
-<h1>ToDoタスク管理</h1>
-<h2>メニュー</h2>
+	<div class="page-container">
 
-<p>ようこそ、<%= loginUser.getUserName() %>さん</p>
+		<h1>ToDoタスク管理</h1>
+		<h2>メニュー</h2>
 
-<ul>
-    <li><a href="TaskList">ToDoタスク一覧</a></li>
-    <li><a href="TaskInsert">ToDoタスク登録</a></li>
-</ul>
+		<p class="user-message">
+			ようこそ、
+			<strong><%= loginUser.getUserName() %></strong>
+			さん
+		</p>
 
-<form action="Logout" method="post">
-    <input type="submit" value="ログアウト">
-</form>
+		<ul class="menu-list">
+
+			<li>
+				<a href="${pageContext.request.contextPath}/TaskList">
+					ToDoタスク一覧
+				</a>
+			</li>
+
+			<li>
+				<a href="${pageContext.request.contextPath}/TaskInsert">
+					ToDoタスク登録
+				</a>
+			</li>
+
+		</ul>
+
+		<form action="${pageContext.request.contextPath}/Logout"
+			method="post">
+
+			<div class="button-area">
+				<input type="submit"
+					value="ログアウト"
+					class="logout-button">
+			</div>
+
+		</form>
+
+	</div>
 
 </body>
 </html>

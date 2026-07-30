@@ -1,35 +1,58 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8"
-    pageEncoding="UTF-8"%>
+	pageEncoding="UTF-8"%>
+
 <!DOCTYPE html>
 <html>
 <head>
 <meta charset="UTF-8">
 <title>ログイン</title>
+
+<link rel="stylesheet"
+	href="${pageContext.request.contextPath}/css/style.css">
 </head>
+
 <body>
 
-<h1>ToDoタスク管理</h1>
-<h2>ログイン</h2>
+	<div class="page-container">
 
-<form action="Login" method="post">
-    <p>
-        ユーザーID：
-        <input type="text" name="userId">
-    </p>
+		<h1>ToDoタスク管理</h1>
+		<h2>ログイン</h2>
 
-    <p>
-        パスワード：
-        <input type="password" name="userPass">
-    </p>
+		<form action="${pageContext.request.contextPath}/Login"
+			method="post"
+			class="form-container">
 
-    <input type="submit" value="ログイン">
-</form>
+			<div class="form-group">
+				<label for="userId">ユーザーID</label>
+				<input type="text"
+					id="userId"
+					name="userId"
+					required>
+			</div>
 
-<% if (request.getAttribute("errorMsg") != null) { %>
-    <p style="color:red;">
-        <%= request.getAttribute("errorMsg") %>
-    </p>
-<% } %>
+			<div class="form-group">
+				<label for="userPass">パスワード</label>
+				<input type="password"
+					id="userPass"
+					name="userPass"
+					required>
+			</div>
+
+			<div class="button-area">
+				<input type="submit" value="ログイン">
+			</div>
+
+		</form>
+
+		<% if (request.getAttribute("errorMsg") != null) { %>
+
+			<p class="error-message">
+				<%= request.getAttribute("errorMsg") %>
+			</p>
+
+		<% } %>
+
+	</div>
 
 </body>
 </html>
